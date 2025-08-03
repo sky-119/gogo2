@@ -27,184 +27,158 @@
     <script src="script.js"></script>
 </body>
 </html>
-
 :root {
-    --roulette-size: 350px;
-    --primary-color: #007bff;
-    --secondary-color: #6c757d;
-    --background-color: #f8f9fa;
-    --text-color-light: #fff;
-    --text-color-dark: #343a40;
-    --border-color: #dee2e6;
+    --roulette-size: 300px;
+    --roulette-bg-color: #333;
+    --roulette-border-color: #eee;
+    --roulette-text-color: white;
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: Arial, sans-serif;
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
     margin: 0;
-    background-color: var(--background-color);
-    color: var(--text-color-dark);
+    background-color: #f0f0f0;
     text-align: center;
 }
 
 .container {
-    padding: 30px;
-    background: var(--text-color-light);
-    border-radius: 12px;
-    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
-    max-width: 95%;
-    width: 600px;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    max-width: 90%;
+    width: 500px;
 }
 
 h1 {
-    color: var(--primary-color);
-    margin-bottom: 25px;
+    color: #333;
 }
 
 .input-container {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    margin-bottom: 30px;
+    gap: 10px;
+    margin-bottom: 20px;
 }
 
 .option-input {
-    padding: 12px;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
     font-size: 16px;
     width: 100%;
     box-sizing: border-box;
-    transition: border-color 0.3s ease;
-}
-
-.option-input:focus {
-    border-color: var(--primary-color);
-    outline: none;
 }
 
 .roulette-wrapper {
     position: relative;
     width: var(--roulette-size);
     height: var(--roulette-size);
-    margin: 0 auto 30px;
+    margin: 0 auto 20px;
 }
 
 #roulette-wheel {
     width: 100%;
     height: 100%;
     border-radius: 50%;
-    background: linear-gradient(to right, #fdd835, #ff9800, #f44336, #e91e63, #9c27b0, #673ab7, #3f51b5, #2196f3, #03a9f4, #00bcd4, #009688, #4caf50);
-    border: 6px solid var(--border-color);
+    background: var(--roulette-bg-color);
+    border: 5px solid var(--roulette-border-color);
     position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     overflow: hidden;
-    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
-    transition: transform 6s cubic-bezier(0.1, 0.7, 0.5, 1);
+    transition: transform 5s cubic-bezier(0.1, 0.7, 0.5, 1);
 }
 
 #roulette-wheel.spinning {
-    transition: none;
+    transition: none; /* 스핀 중에 transition 제거 */
 }
 
 .roulette-segment {
     position: absolute;
     top: 0;
-    left: 0;
+    left: 50%;
     width: 50%;
     height: 50%;
-    transform-origin: 100% 100%;
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 100%);
+    transform-origin: 0 100%;
+    border: 1px solid var(--roulette-border-color);
+    box-sizing: border-box;
     display: flex;
     justify-content: center;
-    align-items: center;
-}
-
-.segment-content {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    transform: rotate(calc(var(--rotation-offset) * 1deg));
+    align-items: flex-start;
+    padding-top: 10px;
 }
 
 .roulette-segment-text {
-    color: var(--text-color-light);
+    color: var(--roulette-text-color);
     font-weight: bold;
-    font-size: 1.2em;
-    text-align: center;
-    padding: 10px;
-    transform: rotate(90deg);
+    font-size: 14px;
+    transform: rotate(90deg); /* 텍스트를 세로로 정렬 */
+    transform-origin: center;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    max-width: 90%;
+    max-width: 80%;
 }
 
 .pointer {
     position: absolute;
-    top: 50%;
+    top: -15px;
     left: 50%;
-    transform: translate(-50%, -50%) translateY(calc(-50% - 8px));
+    transform: translateX(-50%);
     width: 0;
     height: 0;
-    border-left: 15px solid transparent;
-    border-right: 15px solid transparent;
-    border-bottom: 25px solid var(--primary-color);
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-bottom: 15px solid #ff4500;
     z-index: 10;
 }
 
 .result-display {
-    margin-top: 20px;
-    font-size: 1.5em;
+    margin-top: 15px;
+    font-size: 20px;
     font-weight: bold;
-    color: var(--primary-color);
+    color: #ff4500;
 }
 
 #spin-button {
-    padding: 14px 35px;
+    padding: 15px 30px;
     font-size: 18px;
     font-weight: bold;
-    color: var(--text-color-light);
-    background-color: var(--primary-color);
+    color: white;
+    background-color: #28a745;
     border: none;
-    border-radius: 8px;
+    border-radius: 5px;
     cursor: pointer;
-    box-shadow: 0 5px 10px rgba(0,0,0,0.15);
-    transition: background-color 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: background-color 0.3s;
     width: 100%;
     box-sizing: border-box;
 }
 
 #spin-button:hover {
-    background-color: #0056b3;
-}
-
-#spin-button:focus {
-    outline: none;
-    box-shadow: 0 0 0 0.2rem rgba(0,123,255,.5);
+    background-color: #218838;
 }
 
 /* 모바일 최적화 */
-@media (max-width: 768px) {
+@media (max-width: 600px) {
     .container {
-        padding: 20px;
+        width: 100%;
+        padding: 10px;
     }
-    :root {
-        --roulette-size: 280px;
-    }
-    .roulette-segment-text {
-        font-size: 1em;
+    .option-input {
+        font-size: 14px;
     }
     #spin-button {
+        padding: 12px 24px;
         font-size: 16px;
     }
 }
-
 document.addEventListener('DOMContentLoaded', () => {
     const rouletteWheel = document.getElementById('roulette-wheel');
     const spinButton = document.getElementById('spin-button');
@@ -229,78 +203,99 @@ document.addEventListener('DOMContentLoaded', () => {
             .filter(value => value !== '');
 
         if (options.length === 0) {
-            segments = ['옵션 1', '옵션 2', '옵션 3', '옵션 4', '옵션 5']; // 기본 옵션
-        } else {
-            while (options.length < 5) {
-                options.push(''); // 빈 옵션 채우기
-            }
-            segments = options;
+            options.push('옵션을 입력해 주세요');
         }
 
+        segments = options;
         const segmentCount = segments.length;
         const sliceAngle = 360 / segmentCount;
 
         // 기존 세그먼트 삭제
-        rouletteWheel.innerHTML = '';
+        rouletteWheel.querySelectorAll('.roulette-segment').forEach(segment => segment.remove());
 
         // 새 세그먼트 생성
         segments.forEach((option, index) => {
-            const segment = document.createElement('div');
-            segment.classList.add('roulette-segment');
-            segment.style.setProperty('--rotation-offset', index * sliceAngle);
+            const segmentElement = document.createElement('div');
+            segmentElement.classList.add('roulette-segment');
+            
+            // 색상 지정
+            const hue = (360 / segmentCount) * index;
+            segmentElement.style.backgroundColor = `hsl(${hue}, 70%, 50%)`;
+            segmentElement.style.transform = `rotate(${index * sliceAngle}deg) skewY(-${90 - sliceAngle}deg)`;
 
-            const segmentContent = document.createElement('div');
-            segmentContent.classList.add('segment-content');
-
-            const text = document.createElement('div');
-            text.classList.add('roulette-segment-text');
-            text.textContent = option || '';
-
-            segmentContent.appendChild(text);
-            segment.appendChild(segmentContent);
-            rouletteWheel.appendChild(segment);
+            const textContainer = document.createElement('div');
+            textContainer.classList.add('roulette-segment-text');
+            textContainer.textContent = option;
+            
+            // 텍스트 회전 보정
+            textContainer.style.transform = `rotate(${sliceAngle / 2}deg) skewY(${90 - sliceAngle}deg)`;
+            
+            segmentElement.appendChild(textContainer);
+            rouletteWheel.appendChild(segmentElement);
         });
-
-        // 포인터 추가 (innerHTML을 비웠으므로 다시 추가)
-        const pointer = document.createElement('div');
-        pointer.classList.add('pointer');
-        rouletteWheel.appendChild(pointer);
     }
 
     spinButton.addEventListener('click', () => {
-        if (!isSpinning) {
+        if (isSpinning) {
+            stopSpinning();
+        } else {
             startSpinning();
         }
     });
 
     function startSpinning() {
-        if (segments.every(segment => segment.trim() === '')) {
-            resultDisplay.textContent = '옵션을 먼저 입력해주세요!';
-            return;
+        if (segments.length === 0 || segments.every(segment => segment === '')) {
+             resultDisplay.textContent = '옵션을 먼저 입력해주세요!';
+             return;
         }
 
         isSpinning = true;
-        spinButton.textContent = '돌리는 중...';
+        spinButton.textContent = '멈추기';
         resultDisplay.textContent = '';
         rouletteWheel.classList.remove('spinning');
-
-        const segmentCount = segments.length;
-        const rotationAmount = 360 * 10; // 기본 회전량
-        const winningSegmentIndex = Math.floor(Math.random() * segmentCount);
-        const winningAngle = (360 / segmentCount) * winningSegmentIndex;
-        const finalRotation = rotationAmount - winningAngle;
-
-        rouletteWheel.style.transition = 'transform 6s cubic-bezier(0.1, 0.7, 0.5, 1)';
+        
+        // 무작위로 10~15바퀴 + @를 돌려서 당첨 지점 지정
+        const rotations = 10 + Math.random() * 5;
+        const winningIndex = Math.floor(Math.random() * segments.length);
+        const winningAngle = winningIndex * (360 / segments.length);
+        const finalRotation = (rotations * 360) + (360 - winningAngle) + (Math.random() * (360 / segments.length) - (360 / segments.length / 2));
+        
+        // CSS transition으로 회전
+        rouletteWheel.style.transition = 'transform 5s cubic-bezier(0.1, 0.7, 0.5, 1)';
         rouletteWheel.style.transform = `rotate(${currentRotation + finalRotation}deg)`;
         currentRotation += finalRotation;
 
+        // 회전이 끝난 후 결과 표시
         rouletteWheel.addEventListener('transitionend', () => {
-            isSpinning = false;
-            spinButton.textContent = '돌리기';
-            const actualRotation = currentRotation % 360;
-            const winningIndex = Math.floor((360 - actualRotation) / (360 / segmentCount)) % segmentCount;
-            resultDisplay.textContent = `결과: ${segments[(winningIndex + segmentCount) % segmentCount]}`;
+            if (isSpinning) { // 정지 버튼으로 멈춘 것이 아닐 경우에만 실행
+                const normalizedRotation = (360 - (currentRotation % 360) + 90) % 360; // 룰렛판 0도 기준으로 조정
+                const segmentAngle = 360 / segments.length;
+                const resultIndex = Math.floor(normalizedRotation / segmentAngle);
+                
+                resultDisplay.textContent = `결과: ${segments[resultIndex]}`;
+                isSpinning = false;
+                spinButton.textContent = '돌리기';
+            }
         }, { once: true });
     }
+
+    function stopSpinning() {
+        if (!isSpinning) return;
+
+        rouletteWheel.classList.add('spinning');
+        const currentTransform = window.getComputedStyle(rouletteWheel).getPropertyValue('transform');
+        rouletteWheel.style.transition = 'none';
+        rouletteWheel.style.transform = currentTransform;
+
+        const currentRotationValue = new WebKitCSSMatrix(currentTransform).m11; // 현재 회전 각도를 가져오는 복잡한 방법
+        const currentAngle = Math.atan2(new WebKitCSSMatrix(currentTransform).m21, currentRotationValue) * (180 / Math.PI);
+        const finalAngle = (360 - currentAngle + 90) % 360;
+
+        const segmentAngle = 360 / segments.length;
+        const resultIndex = Math.floor(finalAngle / segmentAngle);
+
+        resultDisplay.textContent = `결과: ${segments[resultIndex]}`;
+        isSpinning = false;
+        spinButton.textContent = '돌리기';
+    }
 });
-              
